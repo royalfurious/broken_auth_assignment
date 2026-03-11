@@ -1,0 +1,47 @@
+===============================================
+ The Silent Server - Assignment Test Output
+ Email: adityasun588@gmail.com
+===============================================
+
+--- Task 1: Login ---
+Command:
+  curl -X POST http://localhost:3000/auth/login \
+    -H "Content-Type: application/json" \
+    -d '{"email":"adityasun588@gmail.com","password":"password123"}'
+
+Response:
+  {"message":"OTP sent","loginSessionId":"coa6ce"}
+
+Server Log:
+  [OTP] Session coa6ce generated. OTP: 324150
+
+
+--- Task 2: Verify OTP ---
+Command:
+  curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+    -H "Content-Type: application/json" \
+    -d '{"loginSessionId":"coa6ce","otp":"324150"}'
+
+Response:
+  {"message":"OTP verified","sessionId":"coa6ce"}
+
+
+--- Task 3: Get Token ---
+Command:
+  curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Response:
+  {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkaXR5YXN1bjU4OEBnbWFpbC5jb20iLCJzZXNzaW9uSWQiOiJjb2E2Y2UiLCJpYXQiOjE3NzMyMjM5ODQsImV4cCI6MTc3MzIyNDg4NH0.wv7j5Mh6Q5GR8Ju-obfJrr9W2VoC8XEIRJAF5H9i1yc","expires_in":900}
+
+
+--- Task 4: Access Protected Route ---
+Command:
+  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkaXR5YXN1bjU4OEBnbWFpbC5jb20iLCJzZXNzaW9uSWQiOiJjb2E2Y2UiLCJpYXQiOjE3NzMyMjM5ODQsImV4cCI6MTc3MzIyNDg4NH0.wv7j5Mh6Q5GR8Ju-obfJrr9W2VoC8XEIRJAF5H9i1yc" http://localhost:3000/protected
+
+Response:
+  {"message":"Access granted","user":{"email":"adityasun588@gmail.com","sessionId":"coa6ce","iat":1773223984,"exp":1773224884},"success_flag":"FLAG-YWRpdHlhc3VuNTg4QGdtYWlsLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="}
+
+
+===============================================
+ SUCCESS FLAG: FLAG-YWRpdHlhc3VuNTg4QGdtYWlsLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA==
+===============================================
